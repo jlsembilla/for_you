@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import QuestionPageComponentParams from './interface/question_page_component.params';
+import { Router } from '@angular/router';
 
 interface Question {
   question: string;
@@ -22,6 +23,8 @@ export class QuestionPageComponentPage {
 
   selectedAnswer: string | null = null;
   isCorrect: boolean | null = null;
+
+  private router = inject(Router);
 
   constructor(private http: HttpClient){};
 
@@ -76,7 +79,7 @@ export class QuestionPageComponentPage {
 
     } else {
 
-      console.log('Quiz finished!');
+      this.router.navigate(['/thank_you']);
 
     }
   }
