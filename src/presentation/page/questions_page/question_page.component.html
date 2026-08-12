@@ -70,7 +70,7 @@
           class="next-button"
           (click)="nextQuestion()"
         >
-          @if (currentQuestionIndex < questions.length - 1) {
+          @if (currentQuestionIndex < questions().length - 1) {
             Next Question →
           } @else {
             Next → ❤️

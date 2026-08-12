@@ -31,9 +31,12 @@ export class QuestionPageComponentPage {
   ngOnInit(){
     this.http.get<QuestionPageComponentParams[]>('https://raw.githubusercontent.com/jlsembilla/for_you_site_config/refs/heads/main/questions.txt')
     .subscribe({
-        next: (data) => this.questions.set(data),
+        next: (data) => {
+          this.questions.set(data)
+          console.log(this.questions().length);
+          
+        },
         error: (errorMessage) => console.log(errorMessage)
-        
     })
   }
 
@@ -42,6 +45,9 @@ export class QuestionPageComponentPage {
   }
 
   selectAnswer(answer: string) {
+    console.log(this.currentQuestionIndex);
+    console.log(this.questions().length);
+    
 
     if (this.selectedAnswer !== null) {
       this.isCorrect = false;
@@ -70,7 +76,7 @@ export class QuestionPageComponentPage {
 
   nextQuestion() {
 
-    if (this.currentQuestionIndex < this.questions.length - 1) {
+    if (this.currentQuestionIndex < this.questions().length - 1) {
 
       this.currentQuestionIndex++;
 
