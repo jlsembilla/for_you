@@ -1,0 +1,55 @@
+<div class="envelope-page">
+
+    <div class="envelope-container">
+  
+      <!-- Letter -->
+      <div
+        class="letter"
+        [class.show]="isOpen"
+      >
+        <div class="letter-content">
+  
+          <h1>{{message()[0].title}}</h1>
+  
+          <p>
+            {{message()[0].intro}}
+          </p>
+  
+          <p>
+            {{message()[0].message}}
+          </p>
+  
+          <p>
+            I love you. ❤️
+          </p>
+  
+        </div>
+      </div>
+  
+      <div
+        class="envelope"
+        [class.open]="isOpen"
+      >
+  
+        <div class="envelope-back"></div>
+  
+        <div class="envelope-front"></div>
+  
+        <div class="envelope-flap"></div>
+  
+      </div>
+  
+      @if (!isOpen) {
+  
+        <button
+          class="open-button"
+          (click)="openEnvelope()"
+        >
+          💌 Open
+        </button>
+  
+      }
+  
+    </div>
+  
+  </div>

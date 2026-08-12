@@ -1,0 +1,170 @@
+.question-page {
+    min-height: 100vh;
+  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  
+    padding: 20px;
+  
+    background: #fff1f2;
+  }
+  
+  .question-card {
+    width: 100%;
+    max-width: 600px;
+  
+    padding: 40px;
+  
+    background: white;
+  
+    border-radius: 20px;
+  
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.1);
+  
+    text-align: center;
+  }
+  
+  .question-number {
+    display: block;
+  
+    margin-bottom: 15px;
+  
+    font-size: 14px;
+  
+    color: #ec4899;
+  
+    font-weight: bold;
+  }
+  
+  h1 {
+    margin: 0 0 30px;
+  
+    font-size: 30px;
+  
+    color: #374151;
+  }
+  
+  /* Answers */
+  
+  .answers {
+    display: flex;
+  
+    flex-direction: column;
+  
+    gap: 12px;
+  }
+  
+  .answer-button {
+    width: 100%;
+  
+    padding: 15px 20px;
+  
+    border: 2px solid #f9a8d4;
+  
+    border-radius: 12px;
+  
+    background: white;
+  
+    color: #374151;
+  
+    font-size: 16px;
+  
+    font-weight: 600;
+  
+    cursor: pointer;
+  
+    transition:
+      transform 0.15s ease,
+      background 0.15s ease,
+      border-color 0.15s ease;
+  }
+  
+  .answer-button:hover {
+    background: #fdf2f8;
+  
+    transform: translateY(-2px);
+  }
+  
+  /* Correct answer */
+  
+  .answer-button.correct {
+    background: #dcfce7;
+  
+    border-color: #22c55e;
+  
+    color: #166534;
+  }
+  
+  /* Wrong answer */
+  
+  .answer-button.wrong {
+    background: #fee2e2;
+  
+    border-color: #ef4444;
+  
+    color: #991b1b;
+  }
+  
+  /* Disable remaining answers */
+  
+  .answer-button.disabled {
+    cursor: default;
+  }
+  
+  .answer-button.disabled:hover {
+    transform: none;
+  }
+  
+  /* Result */
+  
+  .result {
+    margin-top: 20px;
+  
+    padding: 12px;
+  
+    border-radius: 10px;
+  
+    font-weight: bold;
+  }
+  
+  .correct-message {
+    background: #dcfce7;
+  
+    color: #166534;
+  }
+  
+  .wrong-message {
+    background: #fee2e2;
+  
+    color: #991b1b;
+  }
+  
+  /* Next button */
+  
+  .next-button {
+    margin-top: 20px;
+  
+    padding: 12px 25px;
+  
+    border: none;
+  
+    border-radius: 10px;
+  
+    background: #ec4899;
+  
+    color: white;
+  
+    font-size: 16px;
+  
+    font-weight: bold;
+  
+    cursor: pointer;
+  
+    transition: background 0.2s ease;
+  }
+  
+  .next-button:hover {
+    background: #db2777;
+  }

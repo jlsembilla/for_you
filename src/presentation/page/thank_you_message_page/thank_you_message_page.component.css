@@ -1,0 +1,220 @@
+.envelope-page {
+    min-height: 100vh;
+  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  
+    background: #fce7f3;
+  
+    overflow: hidden;
+  }
+  
+  /* Container */
+  
+  .envelope-container {
+    position: relative;
+  
+    width: 420px;
+    height: 320px;
+  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* =========================
+     ENVELOPE
+  ========================= */
+  
+  .envelope {
+    position: absolute;
+  
+    width: 360px;
+    height: 230px;
+  
+    bottom: 30px;
+  
+    perspective: 1000px;
+  }
+  
+  /* Back of envelope */
+  
+  .envelope-back {
+    position: absolute;
+  
+    width: 100%;
+    height: 100%;
+  
+    background: #f9a8d4;
+  
+    border-radius: 8px;
+  
+    box-shadow:
+      0 15px 30px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Front */
+  
+  .envelope-front {
+    position: absolute;
+  
+    bottom: 0;
+  
+    width: 100%;
+    height: 70%;
+  
+    background: #f472b6;
+  
+    clip-path: polygon(
+      0 0,
+      50% 60%,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+  
+    z-index: 4;
+  
+    border-radius: 0 0 8px 8px;
+  }
+  
+  /* =========================
+     FLAP
+  ========================= */
+  
+  .envelope-flap {
+    position: absolute;
+  
+    top: 0;
+    left: 0;
+  
+    width: 100%;
+    height: 55%;
+  
+    background: #ec4899;
+  
+    clip-path: polygon(
+      0 0,
+      50% 100%,
+      100% 0
+    );
+  
+    transform-origin: top;
+  
+    transition:
+      transform 0.8s cubic-bezier(.4, 0, .2, 1);
+  
+    z-index: 5;
+  }
+  
+  /* Open flap */
+  
+  .envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+  }
+  
+  /* =========================
+     LETTER
+  ========================= */
+  
+  .letter {
+    position: absolute;
+  
+    width: 300px;
+    min-height: 230px;
+  
+    bottom: 50px;
+  
+    padding: 25px;
+  
+    background: white;
+  
+    border-radius: 5px;
+  
+    box-shadow:
+      0 10px 25px rgba(0, 0, 0, 0.15);
+  
+    z-index: 2;
+  
+    transform: translateY(120px);
+  
+    opacity: 0;
+  
+    transition:
+      transform 1s ease,
+      opacity 0.5s ease;
+  
+    pointer-events: none;
+  }
+  
+  /* Letter comes out */
+  
+  .letter.show {
+    transform: translateY(-120px);
+  
+    opacity: 1;
+  
+    z-index: 3;
+  }
+  
+  .letter-content {
+    text-align: center;
+  }
+  
+  .letter h1 {
+    margin-bottom: 20px;
+  
+    color: #ec4899;
+  
+    font-size: 28px;
+  }
+  
+  .letter p {
+    margin: 12px 0;
+  
+    color: #374151;
+  
+    line-height: 1.6;
+  }
+  
+  /* =========================
+     BUTTON
+  ========================= */
+  
+  .open-button {
+    position: absolute;
+  
+    bottom: -20px;
+  
+    z-index: 10;
+  
+    padding: 12px 25px;
+  
+    border: none;
+  
+    border-radius: 999px;
+  
+    background: #ec4899;
+  
+    color: white;
+  
+    font-size: 16px;
+  
+    font-weight: bold;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 5px 15px rgba(0, 0, 0, 0.15);
+  
+    transition:
+      transform 0.2s ease,
+      background 0.2s ease;
+  }
+  
+  .open-button:hover {
+    background: #db2777;
+  
+    transform: translateY(-3px);
+  }

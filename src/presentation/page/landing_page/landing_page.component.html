@@ -1,0 +1,42 @@
+<div class="envelope-overlay fixed inset-0 z-10 w-screen h-screen" #overlayDiv>
+    <div class="container flex justify-center items-center m-auto p-2 h-screen text-xl">
+        <span class="bg-pink-300 hover:bg-pink-400 border-dotted border-5 text-gray-800 cursor-pointer font-bold py-2 px-4 rounded inline-flex items-center gap-2 align-middle w-30" (click)="removeOverLayDiv()">
+            <svg class="text-9xl" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path fill="#ff0101" d="m12 21.35l-1.45-1.32C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53z" stroke-width="0.95" stroke="#ff0101" />
+              </svg>
+            Open
+            <svg class="text-9xl" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path fill="#ff0101" d="m12 21.35l-1.45-1.32C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53z" stroke-width="0.95" stroke="#ff0101" />
+              </svg>
+        </span>
+    </div>
+</div>
+<div class="landing-page relative fade-in">
+    <div class="flex items-center justify-center h-screen w-screen">
+        <div class="message-container p-3 w-100 grid grid-flow-col grid-rows-3 gap-y-4">
+            <div class="grid-cols-1">
+                <p class="text-3xl font-bold heading-font text-center">{{landingPageMessage().length > 0 ? landingPageMessage()[0].title : "No Title" }}</p>
+            </div>
+            <div class="grid grid-cols-1 gap-x-5">
+                <p class=" description-font text-center">{{landingPageMessage().length > 0 ? landingPageMessage()[0].message : "No Message" }}</p>
+            </div>
+            <div class="grid grid-cols-2 text-center gap-x-20">
+                <div></div>
+                <a routerLink="/us"><div class="border-2 border-pink-200 bg-pink-50 cursor-pointer rounded-tl-md rounded-br-md w-37.5">
+                    <span class="align-middle" #yesButton>{{messageIsEnded ? 'ITO NA KASI' : 'Yes'}}</span>
+                </div></a>
+            </div>
+        </div>
+        
+    </div>
+    <div (mouseenter)="runFromMouse()" class="absolute border-2 border-pink-200 bg-pink-50 cursor-pointer rounded-tl-md rounded-br-md w-37.5 text-center run-btn" #runningButton
+    [style.left.px]="runningButtonInitialPosition.x"
+    [style.top.px]="runningButtonInitialPosition.y"
+    [ngClass]="{'swirl-out-bck': messageIsEnded}"
+    (click)="runOnClick()"
+    >
+        <span class="align-middle">{{rejectionButtonText[0]}}</span>
+    </div>
+</div>

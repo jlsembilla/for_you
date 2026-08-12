@@ -1,0 +1,32 @@
+.message-container{
+    background: rgba(240, 240, 240, 0.25);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(7.9px);
+    -webkit-backdrop-filter: blur(7.9px);
+    border: 1px solid rgba(192, 192, 192, 0.3);
+}
+
+.heading-font{
+    font-family: "Coiny", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.description-font{
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+}
+
+.run-btn{
+    transition: left 0.1s ease-out, top 0.1s ease-out;
+}
+
+.envelope-overlay{
+    background-image: url('https://images.template.net/360292/Wedding-Envelope-Background-edit-online-2.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+
+}
